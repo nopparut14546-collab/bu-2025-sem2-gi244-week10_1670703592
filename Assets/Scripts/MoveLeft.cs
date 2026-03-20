@@ -18,7 +18,13 @@ public class MoveLeft : MonoBehaviour
     {
         if (!playerController.gameOver)
         {
-            transform.Translate(Vector3.left * Time.deltaTime * speed);
+            float currentSpeed = speed;
+            if (playerController.isDashing)
+            {
+                currentSpeed *= 2f;
+            }
+
+            transform.Translate(Vector3.left * Time.deltaTime * currentSpeed);
         }
 
         if (transform.position.x < leftBound && gameObject.CompareTag("Obstacle"))
