@@ -20,6 +20,10 @@ public class PlayerController : MonoBehaviour
 
     public bool gameOver = false;
 
+    //ที่เพิ่ม DoubleJump
+    private int jumpCount = 0;
+    public int maxJump = 2;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -40,9 +44,11 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (jumpAction.triggered && isOnGround && !gameOver)
+        if (jumpAction.triggered && jumpCount < maxJump && !gameOver)
         {
             rb.AddForce(jumpForce * Vector3.up, ForceMode.Impulse);
+            jumpCount++;  //เพิ่ม JumpCount
+
             isOnGround = false;
             playerAnim.SetTrigger("Jump_trig");
             dirtParticle.Stop();
@@ -55,6 +61,7 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isOnGround = true;
+            jumpCount = 0;  //เพิ่ม JumpCount
             dirtParticle.Play();
         }
         else if (collision.gameObject.CompareTag("Obstacle"))
